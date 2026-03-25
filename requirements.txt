@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+rapidfuzz
+scikit-learn
+python-dateutil
+pytz
