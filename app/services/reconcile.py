@@ -73,35 +73,7 @@ def build_record(crm, cal, score):
             "calendar": cal
         }
     }
-    crm_id = crm.get("crm_id") if crm else "crm"
-    cal_id = cal.get("event_id") if cal else "cal"
 
-    return {
-        "id": f"{crm_id}-{cal_id}",
-        "match_score": score,
-
-        "title": resolve_field(
-            crm.get("subject") if crm else None,
-            cal.get("title") if cal else None
-        ),
-
-        "time": resolve_field(
-            crm.get("meeting_date") if crm else None,
-            cal.get("start_time") if cal else None
-        ),
-
-        "location": resolve_field(
-            crm.get("location") if crm else None,
-            cal.get("location") if cal else None
-        ),
-
-        "status": get_status(crm, cal),
-
-        "sources": {
-            "crm": crm,
-            "calendar": cal
-        }
-    }
 
 def reconcile_events():
     used_calendar = set()
